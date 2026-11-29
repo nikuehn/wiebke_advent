@@ -45,7 +45,7 @@ if (!(n >= 1 && n <= 24) || !(test || n <= today)) {
     '<p class="big">' + n + '</p>' +
     '<h2>' + esc(c.title || (empty ? "Überraschung!" : "")) + '</h2>' +
     (c.image ? '<img class="pic" src="' + esc(c.image) + '" alt="' + esc(c.alt || "") + '">' : "") +
-    (c.text ? '<p>' + esc(c.text) + '</p>' : "") +
+    (c.text ? c.text.split(/\n\s*\n/).map(function (t) { return '<p>' + esc(t) + '</p>'; }).join("") : "") +
     (empty ? '<p>Hier kommt bald etwas Schönes …</p>' : "");
 
   const prev = n > 1 ? '<a class="btn ghost" href="day.html?day=' + (n - 1) + suffix + '">‹ ' + (n - 1) + '</a>' : '<span class="spacer"></span>';
